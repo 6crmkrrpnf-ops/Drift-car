@@ -9,10 +9,10 @@
 #drift{position:absolute;top:calc(env(safe-area-inset-top) + 72px);left:50%;transform:translateX(-50%);text-align:center;text-shadow:0 2px 8px #000}.big{font-size:29px;font-weight:950;line-height:1}.small{font-size:9px;color:#8ce5ef;letter-spacing:.2em;font-weight:900;margin-top:3px}
 #leftInfo{position:absolute;top:calc(env(safe-area-inset-top) + 76px);left:12px;font-size:10px;line-height:1.45;color:#d4e0e5;text-shadow:0 2px 5px #000}
 #speed{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 12px);left:50%;transform:translateX(-50%);text-align:center;text-shadow:0 2px 9px #000}.speedN{font-size:42px;font-weight:950;line-height:.95;font-variant-numeric:tabular-nums}.unit{font-size:9px;letter-spacing:.3em;color:#8ce5ef;font-weight:900}.rpm{font-size:10px;color:#d4e0e5;margin-top:3px}
-#controls{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 10px);display:flex;justify-content:space-between;align-items:flex-end;padding:0 11px;pointer-events:none}.cluster{display:flex;gap:7px;align-items:flex-end;pointer-events:auto}.btn{width:53px;height:56px;border-radius:15px;border:1px solid #ffffff35;background:linear-gradient(145deg,#2c4354e8,#08131feF);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:19px;font-weight:900;touch-action:none;user-select:none;box-shadow:0 5px 16px #0008}.btn small{font-size:8px;color:#c5d4dc}.btn.active{background:#087e96;border-color:#8ce5ef}.btn.gas{height:70px;width:62px}.btn.hand{color:#ffd27c}.btn.cam{color:#8ce5ef}
+#controls{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 10px);display:flex;justify-content:space-between;align-items:flex-end;padding:0 11px;pointer-events:none}.cluster{display:flex;gap:7px;align-items:flex-end;pointer-events:auto}.btn{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;width:53px;height:56px;border-radius:15px;border:1px solid #ffffff35;background:linear-gradient(145deg,#2c4354e8,#08131feF);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:19px;font-weight:900;touch-action:none;user-select:none;box-shadow:0 5px 16px #0008}.btn small{font-size:8px;color:#c5d4dc}.btn.active{background:#087e96;border-color:#8ce5ef}.btn.gas{height:70px;width:62px}.btn.hand{color:#ffd27c}.btn.cam{color:#8ce5ef}
 #toast{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);padding:10px 14px;background:#07131df0;border:1px solid #8ce5ef;border-radius:12px;font-size:11px;font-weight:850;opacity:0;transition:opacity .2s;white-space:nowrap}
 #start{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 30%,#315263,#09131a 68%)}.card{width:min(420px,100%);background:#07131deb;border:1px solid #ffffff2a;border-radius:22px;padding:24px;text-align:center;box-shadow:0 25px 80px #0009}.eyebrow{font-size:10px;letter-spacing:.3em;color:#8ce5ef;font-weight:900}h1{font-size:clamp(34px,10vw,52px);line-height:.9;letter-spacing:-.06em;margin:14px 0}.card p{font-size:12px;line-height:1.5;color:#b7c5cc}.primary{width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(110deg,#0b879e,#2466a0);color:#fff;font-weight:950;letter-spacing:.12em}.notice{font-size:9px;color:#8d9da6;margin-top:10px}
-@media(min-width:700px){.btn{width:64px;height:64px}.btn.gas{width:74px;height:78px}#controls{padding:0 25px}}
+@media(min-width:700px){.btn{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;width:64px;height:64px}.btn.gas{width:74px;height:78px}#controls{padding:0 25px}}
 
 #rotateHint{display:none;position:fixed;inset:0;z-index:30;background:#09131a;color:#eef4f7;align-items:center;justify-content:center;text-align:center;padding:30px}
 #rotateHint .hint{max-width:290px;font-size:15px;line-height:1.5}
@@ -24,7 +24,7 @@
   #controls{left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 8px);padding-left:16px;padding-right:16px}
   #controls .cluster:first-child{gap:12px}
   #controls .cluster:last-child{gap:9px}
-  #controls .btn{width:58px;height:54px}
+  #controls .btn{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;width:58px;height:54px}
   #controls .btn.gas{width:68px;height:68px}
 
   .top{top:calc(env(safe-area-inset-top) + 5px);left:9px;right:9px}
@@ -38,21 +38,22 @@
   .speedN{font-size:30px}.unit,.rpm{font-size:8px}
   #controls{bottom:calc(env(safe-area-inset-bottom) + 7px);padding:0 12px}
   .cluster{gap:8px}
-  .btn{width:55px;height:48px;border-radius:13px;font-size:17px}
+  .btn{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;width:55px;height:48px;border-radius:13px;font-size:17px}
   .btn small{font-size:7px}
   .btn.gas{width:64px;height:62px}
 }
 
 </style></head><body>
 <div id="rotateHint"><div class="hint"><b>ПОВЕРНИ ТЕЛЕФОН</b>Игра рассчитана на горизонтальный экран. Переверни iPhone боком — управление появится по краям экрана.</div></div>
-<div id="loading"><div><b>BMW E34 / COASTAL DRIFT</b><small>Загрузка 3D-сцены и физики…</small></div></div>
+<div id="loading"><div><b>BMW E34 / COASTAL DRIFT</b><small>Загрузка BMW E34, 3D-сцены и физики…</small></div></div>
 <div id="start" style="display:none"><div class="card"><div class="eyebrow">OPEN COAST • SOLO DRIFT</div><h1>BMW E34<br>DRIFT</h1><p>Задний привод. Свободная прибрежная дорога. Никаких соперников — только ты, машина и длинные заносы.</p><button class="primary" id="play">ВЫЕХАТЬ</button><div class="notice">Для звука нажми «Выехать». Лучше играть в альбомной ориентации.</div></div></div>
 <div id="hud"><div class="top"><div class="glass brand"><b>BMW E34 • COASTAL DRIFT</b><small>SOLO FREE ROAM</small></div><div class="glass stats">ПОВЕРХНОСТЬ <strong id="surface">АСФАЛЬТ</strong><br>ПРИВОД <strong>RWD</strong></div></div><div id="leftInfo">СВОБОДНАЯ ЕЗДА<br><span style="color:#8ce5ef">ПОБЕРЕЖЬЕ / СЕРПАНТИН</span></div><div id="drift"><div class="big" id="points">0</div><div class="small" id="combo">DRIFT SCORE</div></div><div id="toast"></div><div id="speed"><div class="speedN" id="kmh">000</div><div class="unit">KM/H</div><div class="rpm" id="rpm">1 000 RPM • N</div></div><div id="controls"><div class="cluster"><div class="btn" data-k="left">‹<small>ЛЕВО</small></div><div class="btn" data-k="right">›<small>ПРАВО</small></div></div><div class="cluster"><div class="btn hand" data-k="hand">↗<small>РУЧНИК</small></div><div class="btn" data-k="brake">■<small>ТОРМОЗ</small></div><div class="btn cam" id="cameraBtn">CAM<small>КАМЕРА</small></div><div class="btn gas" data-k="gas">▲<small>ГАЗ</small></div></div></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import RAPIER from 'https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.12.0/rapier.es.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 const $=id=>document.getElementById(id), clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-let scene,camera,renderer,world,body,carRoot,car,wheels=[],clock=new THREE.Clock(),active=false;
+let scene,camera,renderer,world,body,carRoot,car,wheels=[],wheelPivots=[],clock=new THREE.Clock(),active=false;
 let yaw=0,score=0,combo=1,comboTimer=0,camMode=0,camYaw=0,camPitch=0.25,camTouch=null;
 const controls={left:false,right:false,gas:false,brake:false,hand:false};
 const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
@@ -81,100 +82,43 @@ function makeEnvironment(){
  box(scene,-180,1.5,35,17,3,10,concrete);box(scene,-180,3.2,35,19,.5,12,roof);box(scene,-173,1.4,40,4,2.3,.12,glass);
  box(scene,65,1.8,75,24,3.6,15,concrete);box(scene,65,3.8,75,26,.5,17,roof);
 }
-function makeBMW(){
+async function makeBMW(){
  carRoot=new THREE.Group();scene.add(carRoot);car=new THREE.Group();carRoot.add(car);
- // BMW E34-inspired four-door sedan: long bonnet, upright cabin, squared glasshouse,
- // twin round lamps, twin kidney grille, chrome side trim and period-correct alloys.
- const paint=new THREE.MeshPhysicalMaterial({color:0x174b9a,metalness:.48,roughness:.27,clearcoat:1,clearcoatRoughness:.12});
- const glass=new THREE.MeshPhysicalMaterial({color:0x18313a,metalness:.28,roughness:.12,transparent:true,opacity:.91});
- const chrome=mat(0xc3cbd0,.2,.9),black=mat(0x090d12,.42,.18),rubber=mat(0x08090b,.96),lamp=new THREE.MeshStandardMaterial({color:0xf4fbff,emissive:0x9ebdce,emissiveIntensity:1.0});
- const amber=new THREE.MeshStandardMaterial({color:0xffa52b,emissive:0x9a4c08,emissiveIntensity:.35});
- // Main body and distinct bonnet / boot volumes
- const lower=new THREE.Mesh(new THREE.BoxGeometry(1.94,.48,4.62),paint);lower.position.y=.72;lower.castShadow=true;car.add(lower);
- box(car,0,.96,1.48,1.88,.20,1.48,paint);
- box(car,0,.94,-1.78,1.84,.19,1.02,paint);
- // Subtle side skirts and bumpers
- for(const x of [-.965,.965]){
-   box(car,x,.57,-.02,.055,.16,3.55,black);
-   box(car,x,.79,-.08,.025,.055,3.35,chrome);
- }
- box(car,0,.59,2.34,1.88,.19,.19,black);
- box(car,0,.60,2.445,1.78,.045,.035,chrome);
- box(car,0,.59,-2.36,1.88,.19,.18,black);
- // E34 cabin: roof slightly narrower than beltline
- const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.58,.72,2.16),paint);
- cabin.position.set(0,1.34,-.20);cabin.castShadow=true;car.add(cabin);
- // Individual dark window panes, separated by black pillars
- for(const side of [-1,1]){
-   const x=side*.802;
-   // front door window and rear door window
-   box(car,x,1.405,.39,.025,.43,.83,glass);
-   box(car,x,1.405,-.57,.025,.43,.82,glass);
-   // B pillar and front/rear pillars
-   box(car,side*.817,1.39,-.08,.045,.56,.075,black);
-   box(car,side*.817,1.39,.88,.045,.56,.075,black);
-   box(car,side*.817,1.39,-1.16,.045,.56,.075,black);
-   // chrome window surrounds and waistline trim
-   box(car,side*.827,1.70,-.12,.025,.035,2.10,chrome);
-   box(car,side*.985,.78,-.05,.018,.035,3.45,chrome);
-   // door handles
-   for(const z of [.38,-.58])box(car,side*.985,1.02,z,.025,.065,.19,chrome);
-   // mirrors
-   box(car,side*.93,1.28,.86,.18,.13,.24,paint);
- }
- // Front and rear windshields, framed separately
- box(car,0,1.42,.91,1.43,.47,.035,glass);
- box(car,0,1.42,-1.29,1.43,.47,.035,glass);
- box(car,0,1.69,.91,1.48,.045,.055,chrome);
- box(car,0,1.69,-1.29,1.48,.045,.055,chrome);
- // BMW twin kidney grille, chrome outline and dark slats
- box(car,0,.99,2.255,.61,.29,.055,chrome);
- box(car,0,.99,2.29,.53,.235,.035,black);
- for(let x of [-.13,.13])for(let n=0;n<5;n++)box(car,x,.90+n*.045,2.315,.018,.025,.018,chrome);
- // Four round headlights and amber indicators across the nose
- for(let x of [-.70,.70]){
-   for(let j=0;j<2;j++){
-     const h=new THREE.Mesh(new THREE.CylinderGeometry(.145,.145,.045,28),lamp);
-     h.rotation.x=Math.PI/2;h.position.set(x+(j-.5)*.27,1.01,2.29);car.add(h);
-     const ring=new THREE.Mesh(new THREE.TorusGeometry(.147,.012,8,28),chrome);
-     ring.position.set(x+(j-.5)*.27,1.01,2.318);car.add(ring);
+ const loader=new GLTFLoader();
+ const gltf=await new Promise((resolve,reject)=>loader.load('./bmw_e34.glb',resolve,undefined,reject));
+ const model=gltf.scene;
+ model.updateMatrixWorld(true);
+ const bounds=new THREE.Box3().setFromObject(model);
+ const center=bounds.getCenter(new THREE.Vector3());
+ // The downloaded E34 is already authored at near-real scale and Y-up.
+ // Center it on the physics chassis while keeping the tyres at ground level.
+ model.position.set(-center.x,-bounds.min.y,-center.z);
+ model.traverse(o=>{
+   if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
+     const mats=Array.isArray(o.material)?o.material:[o.material];
+     for(const m of mats){
+       if(!m)continue;
+       if((m.name||'').toLowerCase().includes('body_paint')){
+         m.color.set(0x174b9a);m.metalness=.58;m.roughness=.24;
+       }
+       if(m.name==='body_chrome'){m.metalness=.85;m.roughness=.2;}
+       m.needsUpdate=true;
+     }
    }
-   box(car,x*1.23,.99,2.285,.12,.22,.055,amber);
-   box(car,x*1.25,.68,2.34,.22,.07,.07,black);
- }
- // Rear lamps and trunk strip
- for(let x of [-.72,.72]){
-   box(car,x,.99,-2.31,.34,.25,.07,mat(0x9c2020,.3));
-   box(car,x,.99,-2.355,.13,.20,.025,mat(0xe4a2a2,.25));
- }
- box(car,0,.91,-2.31,.32,.045,.04,chrome);
- // Wheels: dark tyres, silver multi-spoke period alloys, visible wheel hubs
- for(let x of [-.84,.84])for(let z of [-1.50,1.50]){
-   const pivot=new THREE.Group();pivot.position.set(x,.43,z);car.add(pivot);
-   const tire=new THREE.Mesh(new THREE.CylinderGeometry(.395,.395,.27,32),rubber);
-   tire.rotation.z=Math.PI/2;tire.castShadow=true;pivot.add(tire);
-   const rim=new THREE.Mesh(new THREE.CylinderGeometry(.265,.265,.285,32),chrome);
-   rim.rotation.z=Math.PI/2;pivot.add(rim);
-   const hub=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.30,20),mat(0x7d8b91,.25,.8));
-   hub.rotation.z=Math.PI/2;pivot.add(hub);
-   for(let n=0;n<10;n++){
-     const a=n*Math.PI/5;
-     const spoke=box(pivot,Math.cos(a)*.145,Math.sin(a)*.145,0,.23,.035,.29,chrome);
-     spoke.rotation.z=a;
+   if(o.isGroup && /^wheel (FL|FR|RL|RR)/i.test(o.name)){
+     const front=/^wheel F/i.test(o.name);
+     wheelPivots.push({node:o,front});
    }
-   wheels.push({pivot,front:z>0});
- }
- // BMW roundel on bonnet
- const badge=new THREE.Mesh(new THREE.CircleGeometry(.105,24),chrome);
- badge.rotation.x=-Math.PI/2;badge.position.set(0,1.075,1.76);car.add(badge);
- carRoot.position.set(-300,0,-55);
+ });
+ car.add(model);
+ carRoot.position.set(-300,0,-48);
 }
 
 function setupRapier(){
  // Rapier rigid body provides collision world and chassis contact; custom tire forces provide controllable RWD drift.
  const groundDesc=RAPIER.RigidBodyDesc.fixed();const groundBody=world.createRigidBody(groundDesc);world.createCollider(RAPIER.ColliderDesc.cuboid(600,.1,600).setTranslation(0,-.3,0).setFriction(1.1),groundBody);
- const desc=RAPIER.RigidBodyDesc.dynamic().setTranslation(-300,.85,-55).setLinearDamping(.025).setAngularDamping(1.15).setCanSleep(false);
- body=world.createRigidBody(desc);world.createCollider(RAPIER.ColliderDesc.cuboid(.92,.48,2.18).setMass(1250).setFriction(.65).setRestitution(.02),body);
+ const desc=RAPIER.RigidBodyDesc.dynamic().setTranslation(-300,.70,-48).setLinearDamping(.025).setAngularDamping(1.15).setCanSleep(false);
+ body=world.createRigidBody(desc);world.createCollider(RAPIER.ColliderDesc.cuboid(.92,.48,2.18).setTranslation(0,-.22,0).setMass(1250).setFriction(.65).setRestitution(.02),body);
 }
 let skidLines=[],smoke=[],lastMark=0,lastSmoke=0,engineOsc=null,audioCtx=null;
 function skid(a,b){if(skidLines.length>240)return;let g=new THREE.BufferGeometry().setFromPoints([a,b]);let l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0x101214,transparent:true,opacity:.62}));scene.add(l);skidLines.push(l)}
@@ -210,7 +154,7 @@ function update(dt){
  body.addForce({x:-v.x*(3+v.length()*.35),y:0,z:-v.z*(3+v.length()*.35)},true);
  world.step();
  const tr=body.translation(),r=body.rotation();carRoot.position.set(tr.x,tr.y-.65,tr.z);carRoot.quaternion.set(r.x,r.y,r.z,r.w);
- const actualYaw=new THREE.Euler().setFromQuaternion(carRoot.quaternion,'YXZ').y;wheels.forEach(w=>{w.pivot.rotation.x-=long*dt*2.7;if(w.front)w.pivot.rotation.y=steer*.48});
+ const actualYaw=new THREE.Euler().setFromQuaternion(carRoot.quaternion,'YXZ').y;wheelPivots.forEach(w=>{w.node.rotation.x-=long*dt*2.7;if(w.front)w.node.rotation.y=steer*.35});
  const p=new THREE.Vector3(tr.x,tr.y-.65,tr.z),fwd=new THREE.Vector3(Math.sin(actualYaw),0,Math.cos(actualYaw)),side=new THREE.Vector3(fwd.z,0,-fwd.x);
  const drifting=kmh>18&&rearSlip>.16&&Math.abs(lat)>1.4;
  if(drifting){comboTimer=2;combo=clamp(combo+dt*.22,1,5);score+=(kmh*.45+Math.abs(lat)*8)*combo*dt}
@@ -229,9 +173,10 @@ function update(dt){
 function carTypePower(){return 7.5}
 function resize(){const w=Math.max(1,document.documentElement.clientWidth,window.visualViewport?.width||0),h=Math.max(1,document.documentElement.clientHeight,window.visualViewport?.height||0);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.domElement.style.width='100vw';renderer.domElement.style.height='100dvh';renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))}
 async function init(){
+ document.addEventListener('contextmenu',e=>e.preventDefault());
  await RAPIER.init();world=new RAPIER.World({x:0,y:-9.81,z:0});world.integrationParameters.dt=1/60;
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,1200);renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;renderer.domElement.style.position='fixed';renderer.domElement.style.left='0';renderer.domElement.style.top='0';renderer.domElement.style.width='100vw';renderer.domElement.style.height='100dvh';renderer.domElement.style.zIndex='0';document.body.appendChild(renderer.domElement);
- makeEnvironment();makeBMW();setupRapier();camera.position.set(-308,4,-63);camera.lookAt(-300,1,-55);bind();addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);
+ makeEnvironment();await makeBMW();setupRapier();camera.position.set(-308,4,-56);camera.lookAt(-300,1,-48);bind();addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);
  $('loading').style.display='none';$('start').style.display='flex';animate();
 }
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.033);if(active)update(dt);renderer.render(scene,camera)}
