@@ -3,9 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#09131a"><title>BMW E34 — Coastal Drift</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#09131a;color:#eef4f7;font-family:system-ui,-apple-system,Arial;touch-action:none}canvas{display:block;position:fixed;inset:0;width:100vw;height:100dvh;z-index:0;touch-action:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0;width:100vw;min-width:100vw;max-width:100vw;height:100%;min-height:100%;overflow:hidden;background:#09131a;color:#eef4f7;font-family:system-ui,-apple-system,Arial;touch-action:none}canvas{display:block;position:fixed!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;z-index:0;touch-action:none}
 #loading{position:fixed;inset:0;z-index:20;background:#09131a;display:grid;place-items:center;text-align:center;padding:24px}#loading b{font-size:23px;letter-spacing:.14em;color:#a6e7ef}#loading small{display:block;color:#9eabb3;margin-top:12px}
-#hud{position:fixed;inset:0;pointer-events:none;z-index:2}.glass{background:#07131dcc;border:1px solid #ffffff25;border-radius:13px;backdrop-filter:blur(10px);box-shadow:0 6px 20px #0006}.top{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;justify-content:space-between}.brand,.stats{padding:9px 12px}.brand b{color:#8ce5ef;letter-spacing:.19em;font-size:12px}.brand small{display:block;font-size:9px;color:#aebdc6;margin-top:2px}.stats{text-align:right;font-size:10px;line-height:1.55;color:#b9c8d0}.stats strong{color:#8ce5ef;font-variant-numeric:tabular-nums}
+#hud{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;z-index:2}.glass{background:#07131dcc;border:1px solid #ffffff25;border-radius:13px;backdrop-filter:blur(10px);box-shadow:0 6px 20px #0006}.top{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;justify-content:space-between}.brand,.stats{padding:9px 12px}.brand b{color:#8ce5ef;letter-spacing:.19em;font-size:12px}.brand small{display:block;font-size:9px;color:#aebdc6;margin-top:2px}.stats{text-align:right;font-size:10px;line-height:1.55;color:#b9c8d0}.stats strong{color:#8ce5ef;font-variant-numeric:tabular-nums}
 #drift{position:absolute;top:calc(env(safe-area-inset-top) + 72px);left:50%;transform:translateX(-50%);text-align:center;text-shadow:0 2px 8px #000}.big{font-size:29px;font-weight:950;line-height:1}.small{font-size:9px;color:#8ce5ef;letter-spacing:.2em;font-weight:900;margin-top:3px}
 #leftInfo{position:absolute;top:calc(env(safe-area-inset-top) + 76px);left:12px;font-size:10px;line-height:1.45;color:#d4e0e5;text-shadow:0 2px 5px #000}
 #speed{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 12px);left:50%;transform:translateX(-50%);text-align:center;text-shadow:0 2px 9px #000}.speedN{font-size:42px;font-weight:950;line-height:.95;font-variant-numeric:tabular-nums}.unit{font-size:9px;letter-spacing:.3em;color:#8ce5ef;font-weight:900}.rpm{font-size:10px;color:#d4e0e5;margin-top:3px}
@@ -204,14 +204,28 @@ function update(dt){
  if(engineOsc&&audioCtx){engineOsc.osc.frequency.setTargetAtTime(48+Math.abs(long)*7+throttle*45,audioCtx.currentTime,.06);engineOsc.gain.gain.setTargetAtTime(.018+throttle*.025,audioCtx.currentTime,.08)}
 }
 function carTypePower(){return 7.5}
-function resize(){const w=Math.max(1,document.documentElement.clientWidth,window.visualViewport?.width||0),h=Math.max(1,document.documentElement.clientHeight,window.visualViewport?.height||0);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.domElement.style.width='100vw';renderer.domElement.style.height='100dvh';renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))}
+function resize(){
+ const vv=window.visualViewport;
+ const w=Math.max(1,Math.round(window.innerWidth || vv?.width || screen.width));
+ const h=Math.max(1,Math.round(window.innerHeight || vv?.height || screen.height));
+ camera.aspect=w/h;camera.updateProjectionMatrix();
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+ renderer.setSize(w,h,false);
+ const c=renderer.domElement;
+ c.style.position='fixed';c.style.left='0';c.style.top='0';
+ c.style.width='100vw';c.style.height='100vh';c.style.height='100dvh';
+ document.documentElement.style.width='100vw';
+ document.body.style.width='100vw';
+}
 async function init(){
  document.addEventListener('contextmenu',e=>e.preventDefault());
  await RAPIER.init();world=new RAPIER.World({x:0,y:-9.81,z:0});world.integrationParameters.dt=1/60;
- scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,1200);renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;renderer.domElement.style.position='fixed';renderer.domElement.style.left='0';renderer.domElement.style.top='0';renderer.domElement.style.width='100vw';renderer.domElement.style.height='100dvh';renderer.domElement.style.zIndex='0';document.body.appendChild(renderer.domElement);
- makeEnvironment();await makeBMW();setupRapier();camera.position.set(-308,4,-56);camera.lookAt(-300,1,-48);bind();addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(62,window.innerWidth/window.innerHeight,.1,1200);renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(window.innerWidth,window.innerHeight,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;renderer.domElement.style.position='fixed';renderer.domElement.style.left='0';renderer.domElement.style.top='0';renderer.domElement.style.width='100vw';renderer.domElement.style.height='100dvh';renderer.domElement.style.zIndex='0';document.body.appendChild(renderer.domElement);
+ makeEnvironment();await makeBMW();setupRapier();camera.position.set(-308,4,-56);camera.lookAt(-300,1,-48);bind();resize();addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,250));window.visualViewport?.addEventListener('resize',resize);window.visualViewport?.addEventListener('scroll',resize);
  $('loading').style.display='none';$('start').style.display='flex';animate();
 }
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.033);if(active)update(dt);renderer.render(scene,camera)}
 try{await init()}catch(e){console.error(e);$('loading').style.display='grid';$('loading').innerHTML='<div><b>ОШИБКА ЗАГРУЗКИ</b><small>'+String(e.message||e)+'</small><small>Файлы index.html и bmw_e34.glb должны лежать рядом.</small></div>'}
+</script><script>
+(function(){const hint=document.getElementById('rotateHint');function syncOrientation(){if(!hint)return;const w=Math.max(window.innerWidth||0,window.visualViewport?.width||0),h=Math.max(window.innerHeight||0,window.visualViewport?.height||0);hint.style.display=h>w?'flex':'none';}window.addEventListener('resize',syncOrientation);window.addEventListener('orientationchange',()=>setTimeout(syncOrientation,300));window.visualViewport?.addEventListener('resize',syncOrientation);syncOrientation();})();
 </script></body></html>
