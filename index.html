@@ -48,6 +48,24 @@
 <div id="loading"><div><b>BMW E34 / COASTAL DRIFT</b><small>Загрузка BMW E34, 3D-сцены и физики…</small></div></div>
 <div id="start" style="display:none"><div class="card"><div class="eyebrow">OPEN COAST • SOLO DRIFT</div><h1>BMW E34<br>DRIFT</h1><p>Задний привод. Свободная прибрежная дорога. Никаких соперников — только ты, машина и длинные заносы.</p><button class="primary" id="play">ВЫЕХАТЬ</button><div class="notice">Для звука нажми «Выехать». Лучше играть в альбомной ориентации.</div></div></div>
 <div id="hud"><div class="top"><div class="glass brand"><b>BMW E34 • COASTAL DRIFT</b><small>SOLO FREE ROAM</small></div><div class="glass stats">ПОВЕРХНОСТЬ <strong id="surface">АСФАЛЬТ</strong><br>ПРИВОД <strong>RWD</strong></div></div><div id="leftInfo">СВОБОДНАЯ ЕЗДА<br><span style="color:#8ce5ef">ПОБЕРЕЖЬЕ / СЕРПАНТИН</span></div><div id="drift"><div class="big" id="points">0</div><div class="small" id="combo">DRIFT SCORE</div></div><div id="toast"></div><div id="speed"><div class="speedN" id="kmh">000</div><div class="unit">KM/H</div><div class="rpm" id="rpm">1 000 RPM • N</div></div><div id="controls"><div class="cluster"><div class="btn" data-k="left">‹<small>ЛЕВО</small></div><div class="btn" data-k="right">›<small>ПРАВО</small></div></div><div class="cluster"><div class="btn hand" data-k="hand">↗<small>РУЧНИК</small></div><div class="btn" data-k="brake">■<small>ТОРМОЗ</small></div><div class="btn cam" id="cameraBtn">CAM<small>КАМЕРА</small></div><div class="btn gas" data-k="gas">▲<small>ГАЗ</small></div></div></div></div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+<script>
+window.addEventListener('error',function(e){
+ const el=document.getElementById('loading');
+ if(el && el.style.display!=='none'){
+  el.innerHTML='<div><b>ОШИБКА ЗАГРУЗКИ</b><small>'+String(e.message||'Не удалось загрузить игровой модуль')+'</small><small>Проверь интернет и обнови страницу.</small></div>';
+ }
+});
+window.addEventListener('unhandledrejection',function(e){
+ const el=document.getElementById('loading');
+ if(el && el.style.display!=='none'){
+  const reason=e.reason&&e.reason.message?e.reason.message:String(e.reason||'Неизвестная ошибка');
+  el.innerHTML='<div><b>ОШИБКА ЗАГРУЗКИ</b><small>'+reason+'</small><small>Проверь, что index.html и bmw_e34.glb лежат рядом в корне репозитория.</small></div>';
+ }
+});
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import RAPIER from 'https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.12.0/rapier.es.js';
@@ -85,7 +103,14 @@ function makeEnvironment(){
 async function makeBMW(){
  carRoot=new THREE.Group();scene.add(carRoot);car=new THREE.Group();carRoot.add(car);
  const loader=new GLTFLoader();
- const gltf=await new Promise((resolve,reject)=>loader.load('./bmw_e34.glb',resolve,undefined,reject));
+ const gltf=await new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(new Error('BMW E34 не загрузилась за 30 секунд. Проверь имя файла bmw_e34.glb и интернет.')),30000);
+   loader.load(new URL('./bmw_e34.glb',document.baseURI).href,
+     value=>{clearTimeout(timer);resolve(value)},
+     event=>{if(event.total){const pct=Math.round(event.loaded/event.total*100);const small=document.querySelector('#loading small');if(small)small.textContent='Загрузка BMW E34… '+pct+'%';}},
+     error=>{clearTimeout(timer);reject(error)}
+   );
+ });
  const model=gltf.scene;
  model.updateMatrixWorld(true);
  const bounds=new THREE.Box3().setFromObject(model);
@@ -180,5 +205,5 @@ async function init(){
  $('loading').style.display='none';$('start').style.display='flex';animate();
 }
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.033);if(active)update(dt);renderer.render(scene,camera)}
-try{await init()}catch(e){console.error(e);$('loading').innerHTML='<div><b>ОШИБКА ЗАГРУЗКИ</b><small>'+String(e.message||e)+'</small></div>'}
+try{await init()}catch(e){console.error(e);$('loading').style.display='grid';$('loading').innerHTML='<div><b>ОШИБКА ЗАГРУЗКИ</b><small>'+String(e.message||e)+'</small><small>Файлы index.html и bmw_e34.glb должны лежать рядом.</small></div>'}
 </script></body></html>
